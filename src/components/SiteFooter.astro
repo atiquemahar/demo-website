@@ -1,0 +1,24 @@
+---
+import { venue } from '../config/venue';
+---
+
+<footer class="site-footer">
+	<div class="footer-main">
+		<div>
+			<a class="wordmark footer-wordmark" href="#top">
+				<span class="wordmark-name">{venue.identity.displayName}</span>
+				<span class="wordmark-location">{venue.identity.locationName}</span>
+			</a>
+			<p class="footer-description">{venue.proposalDescription}</p>
+		</div>
+		<nav aria-label="Footer navigation">
+			<a href="#about">The concept</a>
+			<a href="#highlights">Highlights</a>
+			<a href="#gallery">Gallery</a>
+		</nav>
+	</div>
+	<div class="footer-bottom">
+		<p>{venue.identity.independentDemoNotice}</p>
+		<p>Illustrative stock photography is credited in the gallery.</p>
+	</div>
+</footer>
