@@ -1,0 +1,40 @@
+---
+import { venue } from '../../config/venue';
+import PackageListing from '../../components/PackageListing.astro';
+import PageHero from '../../components/PageHero.astro';
+import VenueEnquiryCTA from '../../components/VenueEnquiryCTA.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const packageHero = venue.gallery.find((image) => image.id === 'royal-palace-floral-stage') ?? venue.gallery[0];
+---
+
+<SiteLayout
+	title="Packages"
+	description={`An independent event packages page concept for ${venue.identity.name}. Official package details are awaiting management confirmation.`}
+>
+	<PageHero
+		eyebrow="Events & packages"
+		title="Thoughtful details for your occasion"
+		description="A clear guide to event options, designed to help visitors compare details when official package information is available."
+		image={packageHero}
+	/>
+
+	<section class="page-intro section-wrap" aria-labelledby="packages-intro-title">
+		<p class="eyebrow">A helpful guide</p>
+		<h2 id="packages-intro-title">Understand what each option includes.</h2>
+		<p>This page provides a considered structure for presenting event packages. The Royal Palace Sukkur’s package names, prices and inclusions will be added only after management confirms them.</p>
+	</section>
+
+	<section class="package-directory section-wrap" aria-labelledby="package-directory-title">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">Event packages</p>
+				<h2 id="package-directory-title">Choose with clarity.</h2>
+			</div>
+			<p>All package information shown here will come from the central venue configuration after confirmation.</p>
+		</div>
+		<PackageListing packages={venue.packages} />
+	</section>
+
+	<VenueEnquiryCTA context="packages" />
+</SiteLayout>

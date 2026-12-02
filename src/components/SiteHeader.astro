@@ -2,27 +2,29 @@
 import { venue } from '../config/venue';
 
 const links = [
-	{ href: '#about', label: 'The concept' },
-	{ href: '#highlights', label: 'Highlights' },
-	{ href: '#facilities', label: 'Facilities' },
-	{ href: '#gallery', label: 'Gallery' }
+	{ href: '/', label: 'Home' },
+	{ href: '/about/', label: 'About' },
+	{ href: '/venues/', label: 'Halls & Venues' },
+	{ href: '/gallery/', label: 'Gallery' },
+	{ href: '/packages/', label: 'Packages' },
+	{ href: '/contact/', label: 'Contact' }
 ];
 ---
 
 <header class="site-header" id="top">
-	<a class="wordmark" href="#top" aria-label={`${venue.identity.name} home`}>
+	<a class="wordmark" href="/" aria-label={`${venue.identity.name} home`}>
 		<span class="wordmark-name">{venue.identity.displayName}</span>
 		<span class="wordmark-location">{venue.identity.locationName}</span>
 	</a>
 	<nav class="desktop-nav" aria-label="Main navigation">
 		{links.map((link) => <a href={link.href}>{link.label}</a>)}
 	</nav>
-	<a class="header-action" href="#concept-cta">Explore concept</a>
+	<a class="header-action" href="/#concept-cta">Explore concept</a>
 	<details class="mobile-nav">
 		<summary aria-label="Toggle navigation"><span></span><span></span></summary>
 		<nav aria-label="Mobile navigation">
 			{links.map((link) => <a href={link.href}>{link.label}</a>)}
-			<a href="#concept-cta">Explore concept</a>
+			<a href="/#concept-cta">Explore concept</a>
 		</nav>
 	</details>
 </header>

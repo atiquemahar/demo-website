@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { GalleryItem } from '../types/venue';
+
+interface Props {
+	image: GalleryItem;
+	index: number;
+	fullSrc: string;
+}
+
+const { image, index, fullSrc } = Astro.props;
+const thumbnailWidth = Math.min(960, image.src.width);
+---
+
+<figure class="gallery-tile" data-gallery-item data-category={image.category ?? 'Venue'}>
+	<div class="gallery-tile-image">
+		<button
+			type="button"
+			class="gallery-image-trigger"
+			data-gallery-open
+			data-gallery-index={index}
+			data-full-src={fullSrc}
+			data-image-alt={image.alt}
+			data-image-caption={image.caption}
+			data-image-credit={image.sourceCredit}
+			data-image-license={image.license}
+			data-image-url={image.sourceUrl ?? ''}
+		>
+			<Image
+				src={image.src}
+				alt={image.alt}
+				width={thumbnailWidth}
+				quality={77}
+				format="webp"
+				loading="lazy"
+				sizes="(max-width: 600px) 92vw, (max-width: 1000px) 48vw, 32vw"
+			/>
+			<span class="gallery-expand-label" aria-hidden="true">View photograph <span>↗</span></span>
+		</button>
+		{image.illustrative && <span class="gallery-stock-badge">Illustrative stock</span>}
+	</div>
+	<figcaption class="gallery-tile-caption">
+		<span class="gallery-tile-category">{image.category}</span>
+		<p>{image.caption}</p>
+		{image.sourceUrl ? (
+			<a href={image.sourceUrl} target="_blank" rel="noreferrer">{image.sourceCredit} · {image.license}</a>
+		) : (
+			<span>{image.sourceCredit} · {image.license}</span>
+		)}
+	</figcaption>
+</figure>

@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import { venue } from '../../config/venue';
+import PageHero from '../../components/PageHero.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const contactHero = venue.gallery.find((image) => image.id === 'royal-palace-floral-stage') ?? venue.gallery[0];
+const phone = venue.contact.phone?.trim();
+const phoneHref = phone?.replace(/[^+\d]/g, '');
+const email = venue.contact.email?.trim();
+const address = venue.contact.address?.trim();
+const mapEmbedUrl = venue.contact.mapEmbedUrl?.trim();
+const whatsapp = venue.contact.whatsapp?.trim();
+const whatsappNumber = whatsapp?.replace(/\D/g, '');
+---
+
+<SiteLayout
+	title="Contact"
+	description={`Contact page design concept for ${venue.identity.name}, with verified contact details to be added after management confirmation.`}
+>
+	<PageHero
+		eyebrow="Contact & enquiries"
+		title="Begin with a conversation"
+		description={`A considered contact experience for ${venue.identity.name}, ready for management-confirmed details.`}
+		image={contactHero}
+	/>
+
+	<section class="contact-intro section-wrap" aria-labelledby="contact-intro-title">
+		<p class="eyebrow">A warm welcome</p>
+		<h2 id="contact-intro-title">Make space for what matters.</h2>
+		<p>This independent design concept brings contact details and event enquiries into one clear place. Official information will appear here only after it has been confirmed by management.</p>
+	</section>
+
+	<section class="contact-details section-wrap" aria-label="Venue contact information">
+		<article class="contact-detail-card">
+			<p class="eyebrow">Speak with the venue</p>
+			<h2>Contact information</h2>
+			{(phoneHref && /\d/.test(phoneHref)) || email ? (
+				<dl class="contact-detail-list">
+					{phoneHref && /\d/.test(phoneHref) && phone && <div><dt>Phone</dt><dd><a href={`tel:${phoneHref}`}>{phone}</a></dd></div>}
+					{email && <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+				</dl>
+			) : (
+				<p class="contact-pending">Official phone and email details are awaiting management confirmation.</p>
+			)}
+			{whatsappNumber && (
+				<a class="button button-dark contact-whatsapp" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">
+					Contact via WhatsApp <span aria-hidden="true">↗</span>
+				</a>
+			)}
+			{!whatsappNumber && <p class="contact-action-note">WhatsApp contact will be added when an official number is confirmed.</p>}
+		</article>
+
+		<article class="contact-location-card" aria-labelledby="contact-location-title">
+			<div class="contact-location-heading">
+				<p class="eyebrow">Find the venue</p>
+				<h2 id="contact-location-title">Location</h2>
+			</div>
+			{address ? (
+				<address>{address}</address>
+			) : (
+				<p class="contact-pending">The official address and location are awaiting management confirmation.</p>
+			)}
+			{mapEmbedUrl ? (
+				<div class="contact-map-frame">
+					<iframe src={mapEmbedUrl} title={`Map showing ${venue.identity.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
+			) : (
+				<div class="contact-map-pending" role="note">
+					<span aria-hidden="true">⌖</span>
+					<p>A map and directions will be shown once an official location link is confirmed.</p>
+				</div>
+			)}
+		</article>
+	</section>
+
+	<section class="contact-form-section" aria-labelledby="contact-form-title">
+		<div class="contact-form-layout section-wrap">
+			<div class="contact-form-copy">
+				<p class="eyebrow">Event enquiry</p>
+				<h2 id="contact-form-title">Tell us about your occasion.</h2>
+				<p>This form is a visual demonstration only. It does not submit, store, or transmit information. Please do not enter real personal details.</p>
+				<p class="contact-form-status" role="note">Enquiry channels are not connected in this independent concept.</p>
+			</div>
+
+			<form class="event-enquiry-form" method="dialog" autocomplete="off" aria-describedby="form-demo-notice">
+				<p class="form-demo-notice" id="form-demo-notice">Demonstration form — no information leaves this page.</p>
+				<div class="form-field">
+					<label for="enquiry-name">Name</label>
+					<input id="enquiry-name" name="name" type="text" required />
+				</div>
+				<div class="form-field">
+					<label for="enquiry-phone">Phone number</label>
+					<input id="enquiry-phone" name="phone" type="tel" inputmode="tel" required />
+				</div>
+				<div class="form-field">
+					<label for="enquiry-event-type">Event type</label>
+					<select id="enquiry-event-type" name="eventType" required>
+						<option value="" selected disabled>Select an event type</option>
+						<option value="wedding">Wedding</option>
+						<option value="reception">Reception</option>
+						<option value="mehndi">Mehndi</option>
+						<option value="other">Other celebration</option>
+					</select>
+				</div>
+				<div class="form-field">
+					<label for="enquiry-date">Event date</label>
+					<input id="enquiry-date" name="eventDate" type="date" required />
+				</div>
+				<div class="form-field">
+					<label for="enquiry-guests">Estimated guest count</label>
+					<input id="enquiry-guests" name="guestCount" type="number" min="1" step="1" inputmode="numeric" required />
+				</div>
+				<div class="form-field form-field-wide">
+					<label for="enquiry-message">Message</label>
+					<textarea id="enquiry-message" name="message" rows="4" required></textarea>
+				</div>
+				<div class="form-submit-row">
+					<button class="button button-dark" type="submit">Check required fields <span aria-hidden="true">→</span></button>
+					<p>Validation stays in your browser; no enquiry is sent.</p>
+				</div>
+				<p class="form-validation-status" role="status" hidden></p>
+			</form>
+		</div>
+	</section>
+
+	<section class="contact-closing" aria-labelledby="contact-closing-title">
+		<p class="eyebrow">A concept ready to be completed</p>
+		<h2 id="contact-closing-title">The right details make every next step clearer.</h2>
+		<p>Management-confirmed contact information and enquiry preferences can shape this page for its intended audience.</p>
+		<a class="button button-light" href="/gallery/">Explore the gallery <span aria-hidden="true">→</span></a>
+	</section>
+</SiteLayout>
+
+<script>
+	const enquiryForm = document.querySelector<HTMLFormElement>('.event-enquiry-form');
+	const validationStatus = enquiryForm?.querySelector<HTMLElement>('.form-validation-status');
+
+	enquiryForm?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (!validationStatus) return;
+
+		validationStatus.textContent = 'Required fields are complete. This demonstration did not send, store, or transmit your information.';
+		validationStatus.hidden = false;
+	});
+</script>

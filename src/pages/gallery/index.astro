@@ -1,0 +1,37 @@
+---
+import { venue } from '../../config/venue';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import PageHero from '../../components/PageHero.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const galleryHero = venue.gallery.find((image) => !image.illustrative) ?? venue.gallery[0];
+---
+
+<SiteLayout
+	title="Gallery"
+	description={`Explore venue and celebration photography in this independent gallery concept for ${venue.identity.name}. Illustrative stock imagery is clearly identified.`}
+>
+	<PageHero
+		eyebrow="Gallery"
+		title="A closer look at the celebration"
+		description="A visual collection of venue spaces and event styling, with approved photography at the heart of the story."
+		image={galleryHero}
+	/>
+
+	<section class="page-intro section-wrap" aria-labelledby="gallery-intro-title">
+		<p class="eyebrow">Spaces, details, atmosphere</p>
+		<h2 id="gallery-intro-title">Explore the visual story.</h2>
+		<p>Browse the photographs shared for this concept. Any stock imagery is marked as illustrative and does not depict The Royal Palace Sukkur.</p>
+	</section>
+
+	<section class="gallery-directory section-wrap" aria-labelledby="gallery-directory-title">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">The collection</p>
+				<h2 id="gallery-directory-title">Moments in view.</h2>
+			</div>
+			<p>Select a category to explore, or open a photograph for a closer look.</p>
+		</div>
+		<GalleryGrid images={venue.gallery} />
+	</section>
+</SiteLayout>

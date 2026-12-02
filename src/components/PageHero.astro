@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { GalleryItem } from '../types/venue';
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	description: string;
+	image: GalleryItem;
+}
+
+const { eyebrow, title, description, image } = Astro.props;
+const imageWidth = Math.min(1800, image.src.width);
+---
+
+<section class="page-hero" aria-labelledby="page-hero-title">
+	<Image src={image.src} alt={image.alt} class="page-hero-image" width={imageWidth} quality={78} format="webp" priority />
+	<div class="page-hero-shade"></div>
+	<div class="page-hero-content">
+		<p class="hero-kicker">{eyebrow}</p>
+		<h1 id="page-hero-title">{title}</h1>
+		<p>{description}</p>
+	</div>
+	<p class="page-hero-image-note">
+		<span>{image.illustrative ? 'Illustrative stock photography · not an image of the venue' : 'Venue photography'}</span>
+		{image.sourceUrl ? (
+			<a href={image.sourceUrl} target="_blank" rel="noreferrer">{image.sourceCredit} · {image.license}</a>
+		) : (
+			<span>{image.sourceCredit} · {image.license}</span>
+		)}
+	</p>
+</section>

@@ -1,0 +1,40 @@
+---
+import { venue } from '../../config/venue';
+import HallListing from '../../components/HallListing.astro';
+import PageHero from '../../components/PageHero.astro';
+import VenueEnquiryCTA from '../../components/VenueEnquiryCTA.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const [hallImage, decorImage] = venue.gallery;
+---
+
+<SiteLayout
+	title="Halls & Venues"
+	description={`An independent halls and venues page concept for ${venue.identity.name}. Hall information will be added after management confirmation.`}
+>
+	<PageHero
+		eyebrow={venue.identity.name}
+		title="Find the setting for your celebration"
+		description="A considered venue guide, designed to make each space and its details easy to explore."
+		image={decorImage}
+	/>
+
+	<section class="page-intro section-wrap" aria-labelledby="venues-intro-title">
+		<p class="eyebrow">Halls & Venues</p>
+		<h2 id="venues-intro-title">Every gathering deserves a thoughtful setting.</h2>
+		<p>This page is designed to introduce the event spaces at The Royal Palace Sukkur. Hall names, capacities, facilities and availability will appear here after they have been confirmed by management.</p>
+	</section>
+
+	<section class="hall-directory section-wrap" aria-labelledby="hall-directory-title">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">Explore the spaces</p>
+				<h2 id="hall-directory-title">A guide to the venue.</h2>
+			</div>
+			<p>Only management-confirmed hall details and venue photography will be shown in the finished website.</p>
+		</div>
+		<HallListing halls={venue.halls} illustrativeImage={hallImage} />
+	</section>
+
+	<VenueEnquiryCTA context="venues" />
+</SiteLayout>

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import type { GalleryItem, VenueHall } from '../types/venue';
+
+interface Props {
+	hall?: VenueHall;
+	illustrativeImage: GalleryItem;
+}
+
+const { hall, illustrativeImage } = Astro.props;
+const hasActualImage = Boolean(hall?.image);
+const imageWidth = hall?.image ? Math.min(1200, hall.image.width) : Math.min(1200, illustrativeImage.src.width);
+---
+
+<article class="hall-card">
+	<figure class="hall-card-image">
+		{hall?.image ? (
+			<Image src={hall.image} alt={hall.name} width={imageWidth} quality={76} format="webp" loading="lazy" />
+		) : (
+			<Image src={illustrativeImage.src} alt={illustrativeImage.alt} width={imageWidth} quality={76} format="webp" loading="lazy" />
+		)}
+		<figcaption>
+			<span>{hasActualImage ? 'Venue photography' : 'Illustrative stock image · not the actual venue'}</span>
+			{!hasActualImage && illustrativeImage.sourceUrl && (
+				<a href={illustrativeImage.sourceUrl} target="_blank" rel="noreferrer">{illustrativeImage.sourceCredit} · {illustrativeImage.license}</a>
+			)}
+		</figcaption>
+	</figure>
+	<div class="hall-card-content">
+		<p class="eyebrow">{hall ? 'Venue space' : 'Design preview'}</p>
+		<h2>{hall?.name ?? 'Hall profile preview'}</h2>
+		<p>{hall?.description ?? 'Hall names, details and management-approved photography will be added after confirmation.'}</p>
+		{hall?.capacity && (hall.capacity.min != null || hall.capacity.max != null) && (
+			<p class="hall-capacity">
+				Capacity · {hall.capacity.min != null && hall.capacity.max != null
+					? `${hall.capacity.min}–${hall.capacity.max} guests`
+					: hall.capacity.max != null
+						? `up to ${hall.capacity.max} guests`
+						: `${hall.capacity.min}+ guests`}
+			</p>
+		)}
+		{hall?.features.length ? (
+			<ul class="hall-features">
+				{hall.features.map((feature) => <li>{feature}</li>)}
+			</ul>
+		) : !hall && <span class="detail-status"><span aria-hidden="true">✳</span> Awaiting management confirmation</span>}
+	</div>
+</article>

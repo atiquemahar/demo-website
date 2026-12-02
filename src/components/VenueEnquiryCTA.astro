@@ -1,0 +1,27 @@
+---
+import { venue } from '../config/venue';
+
+interface Props {
+	context?: 'about' | 'venues' | 'packages';
+}
+
+const { context = 'about' } = Astro.props;
+const heading = context === 'venues'
+	? 'Planning a celebration?'
+	: context === 'packages'
+		? 'Planning around the details?'
+		: 'A story worth telling beautifully.';
+const copy = context === 'venues'
+	? 'Official enquiry details will be added once management confirms the venue information and contact channels.'
+	: context === 'packages'
+		? 'Official enquiry channels have not been configured in this independent concept. Management-approved event details can be added here once confirmed.'
+		: 'This concept is ready to be shaped around management-approved details, imagery and the stories they wish to share.';
+---
+
+<section class="venue-enquiry-cta" id="enquiry" aria-labelledby="enquiry-title">
+	<p class="eyebrow">The next step</p>
+	<h2 id="enquiry-title">{heading}</h2>
+	<p>{copy}</p>
+	<a class="button button-dark" href="/#concept-cta">Return to the design concept <span aria-hidden="true">↑</span></a>
+	<p class="enquiry-note">This independent concept does not send or receive event enquiries.</p>
+</section>

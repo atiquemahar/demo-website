@@ -1,0 +1,57 @@
+---
+import { getImage } from 'astro:assets';
+import type { GalleryItem } from '../types/venue';
+import GalleryImage from './GalleryImage.astro';
+import ImageLightbox from './ImageLightbox.astro';
+
+interface Props {
+	images: GalleryItem[];
+}
+
+const { images } = Astro.props;
+const preparedImages = await Promise.all(images.map(async (image, index) => ({
+	image,
+	index,
+	fullSrc: (await getImage({
+		src: image.src,
+		width: Math.min(1800, image.src.width),
+		quality: 85,
+		format: 'webp'
+	})).src
+})));
+const categories = [...new Set(images.map((image) => image.category).filter((category): category is string => Boolean(category)))];
+---
+
+<section class="gallery-browser" aria-label="Venue photo gallery">
+	<div class="gallery-filters" role="group" aria-label="Filter photographs by category">
+		<button type="button" class="gallery-filter is-active" data-gallery-filter="all" aria-pressed="true">All photographs</button>
+		{categories.map((category) => (
+			<button type="button" class="gallery-filter" data-gallery-filter={category} aria-pressed="false">{category}</button>
+		))}
+	</div>
+	<div class="gallery-layout" data-gallery-layout>
+		{preparedImages.map(({ image, index, fullSrc }) => (
+			<GalleryImage image={image} index={index} fullSrc={fullSrc} />
+		))}
+	</div>
+	<ImageLightbox />
+</section>
+
+<script>
+	const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]'));
+	const galleryItems = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+
+	filterButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const category = button.dataset.galleryFilter ?? 'all';
+			filterButtons.forEach((filter) => {
+				const selected = filter === button;
+				filter.classList.toggle('is-active', selected);
+				filter.setAttribute('aria-pressed', String(selected));
+			});
+			galleryItems.forEach((item) => {
+				item.hidden = category !== 'all' && item.dataset.category !== category;
+			});
+		});
+	});
+</script>

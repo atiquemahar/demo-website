@@ -1,0 +1,24 @@
+---
+import HallCard from './HallCard.astro';
+import type { GalleryItem, VenueHall } from '../types/venue';
+
+interface Props {
+	halls: VenueHall[];
+	illustrativeImage: GalleryItem;
+}
+
+const { halls, illustrativeImage } = Astro.props;
+---
+
+<div class="hall-listing">
+	{halls.length ? (
+		<div class="hall-listing-grid">
+			{halls.map((hall) => <HallCard hall={hall} illustrativeImage={illustrativeImage} />)}
+		</div>
+	) : (
+		<div class="hall-preview-wrap">
+			<HallCard illustrativeImage={illustrativeImage} />
+			<p class="hall-listing-note">No hall names, capacities or facilities are presented until management confirms them.</p>
+		</div>
+	)}
+</div>

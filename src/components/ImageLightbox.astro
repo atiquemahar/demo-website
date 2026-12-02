@@ -1,0 +1,79 @@
+<dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="lightbox-title">
+	<div class="lightbox-shell">
+		<h2 class="visually-hidden" id="lightbox-title">Expanded gallery photograph</h2>
+		<button class="lightbox-close" type="button" data-lightbox-close aria-label="Close enlarged photograph">×</button>
+		<button class="lightbox-step lightbox-previous" type="button" data-lightbox-previous aria-label="Previous photograph">←</button>
+		<figure class="lightbox-figure">
+			<img data-lightbox-image alt="" />
+			<figcaption>
+				<p data-lightbox-caption></p>
+				<p class="lightbox-credit">
+					<span data-lightbox-credit></span>
+					<a data-lightbox-source target="_blank" rel="noreferrer" hidden></a>
+				</p>
+			</figcaption>
+		</figure>
+		<button class="lightbox-step lightbox-next" type="button" data-lightbox-next aria-label="Next photograph">→</button>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('#gallery-lightbox');
+	const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-open]'));
+	const modalImage = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
+	const modalCaption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+	const modalCredit = dialog?.querySelector<HTMLElement>('[data-lightbox-credit]');
+	const modalSource = dialog?.querySelector<HTMLAnchorElement>('[data-lightbox-source]');
+	const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+	let activeIndex = 0;
+	let lastTrigger: HTMLButtonElement | undefined;
+
+	const showImage = (index: number) => {
+		if (!dialog || !modalImage || !modalCaption || !modalCredit || !modalSource) return;
+		activeIndex = (index + triggers.length) % triggers.length;
+		const trigger = triggers[activeIndex];
+		modalImage.src = trigger.dataset.fullSrc ?? '';
+		modalImage.alt = trigger.dataset.imageAlt ?? '';
+		modalCaption.textContent = trigger.dataset.imageCaption ?? '';
+		const credit = `${trigger.dataset.imageCredit ?? ''} · ${trigger.dataset.imageLicense ?? ''}`;
+		modalCredit.textContent = credit;
+		const sourceUrl = trigger.dataset.imageUrl;
+		if (sourceUrl) {
+			modalSource.href = sourceUrl;
+			modalSource.textContent = 'View image source';
+			modalSource.hidden = false;
+		} else {
+			modalSource.removeAttribute('href');
+			modalSource.textContent = '';
+			modalSource.hidden = true;
+		}
+	};
+
+	triggers.forEach((trigger, index) => {
+		trigger.addEventListener('click', () => {
+			lastTrigger = trigger;
+			showImage(index);
+			if (dialog && !dialog.open) dialog.showModal();
+			closeButton?.focus();
+		});
+	});
+
+	dialog?.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => showImage(activeIndex - 1));
+	dialog?.querySelector('[data-lightbox-next]')?.addEventListener('click', () => showImage(activeIndex + 1));
+	closeButton?.addEventListener('click', () => dialog?.close());
+	dialog?.addEventListener('close', () => lastTrigger?.focus());
+	dialog?.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			dialog.close();
+		}
+		if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			showImage(activeIndex - 1);
+		}
+		if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			showImage(activeIndex + 1);
+		}
+	});
+</script>

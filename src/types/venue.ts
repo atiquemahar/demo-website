@@ -14,7 +14,7 @@ export interface VenueHall {
 	description: string;
 	capacity?: { min?: number; max?: number };
 	features: string[];
-	image?: string;
+	image?: ImageMetadata;
 }
 
 export interface VenuePackage {
@@ -30,10 +30,12 @@ export interface GalleryItem {
 	id: string;
 	src: ImageMetadata;
 	alt: string;
+	caption: string;
 	category?: string;
+	illustrative: boolean;
 	sourceCredit: string;
 	license: string;
-	sourceUrl: string;
+	sourceUrl?: string;
 }
 
 export interface VenueFacility {

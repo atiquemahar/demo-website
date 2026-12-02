@@ -1,0 +1,23 @@
+---
+import type { VenuePackage } from '../types/venue';
+import PackageCard from './PackageCard.astro';
+
+interface Props {
+	packages: VenuePackage[];
+}
+
+const { packages } = Astro.props;
+---
+
+{packages.length > 0 ? (
+	<div class="package-listing-grid">
+		{packages.map((eventPackage) => <PackageCard package={eventPackage} />)}
+	</div>
+) : (
+	<section class="package-pending" role="note" aria-labelledby="package-pending-title">
+		<span class="package-pending-mark" aria-hidden="true">✳</span>
+		<p class="eyebrow">Awaiting management confirmation</p>
+		<h2 id="package-pending-title">Official package details are being confirmed.</h2>
+		<p>Package names, prices and inclusions are not published in this concept until they have been provided and approved by management.</p>
+	</section>
+)}

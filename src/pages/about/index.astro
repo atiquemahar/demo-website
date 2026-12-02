@@ -1,0 +1,55 @@
+---
+import { venue } from '../../config/venue';
+import EditorialImageSection from '../../components/EditorialImageSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import VenueEnquiryCTA from '../../components/VenueEnquiryCTA.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const [hallImage, decorImage] = venue.gallery;
+---
+
+<SiteLayout
+	title="About"
+	description={`An independent About page design concept for ${venue.identity.name}, with venue information reserved for management confirmation.`}
+>
+	<PageHero
+		eyebrow={`About ${venue.identity.name}`}
+		title="A place for meaningful celebrations"
+		description="An editorial introduction designed to welcome guests and make room for the details that matter."
+		image={hallImage}
+	/>
+
+	<section class="page-intro section-wrap" aria-labelledby="about-intro-title">
+		<p class="eyebrow">A thoughtful welcome</p>
+		<h2 id="about-intro-title">Every celebration begins with a feeling.</h2>
+		<p>A wedding brings together families, traditions and hopes for the years ahead. This design concept gives The Royal Palace Sukkur a considered place online, with room for management-approved information to shape the story.</p>
+	</section>
+
+	<EditorialImageSection
+		eyebrow="For the moments that matter"
+		title="A setting for every kind of gathering."
+		copy="From the first welcome to the final shared memories, every celebration has its own rhythm. The page design leaves space to introduce the venue’s character once its story and details have been confirmed."
+		image={decorImage}
+		imageSide="right"
+	/>
+
+	<EditorialImageSection
+		eyebrow="An open invitation"
+		title="Clear details make planning feel easier."
+		copy="Guests come looking for useful answers as well as inspiration. A considered About page can bring verified venue information, approved photography and practical details together in one calm, welcoming experience."
+		image={hallImage}
+		imageSide="left"
+	/>
+
+	{venue.facilities.length > 0 && (
+		<section class="verified-facilities section-wrap" aria-labelledby="verified-facilities-title">
+			<p class="eyebrow">Confirmed venue information</p>
+			<h2 id="verified-facilities-title">Facilities</h2>
+			<ul>
+				{venue.facilities.map((facility) => <li><strong>{facility.name}</strong><span>{facility.description}</span></li>)}
+			</ul>
+		</section>
+	)}
+
+	<VenueEnquiryCTA context="about" />
+</SiteLayout>

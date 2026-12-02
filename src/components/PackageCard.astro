@@ -1,0 +1,25 @@
+---
+import type { VenuePackage } from '../types/venue';
+
+interface Props {
+	package: VenuePackage;
+}
+
+const { package: eventPackage } = Astro.props;
+const displayPrice = eventPackage.priceLabel ?? (eventPackage.price != null
+	? `PKR ${eventPackage.price.toLocaleString('en-PK')}`
+	: undefined);
+---
+
+<article class="package-card">
+	<p class="eyebrow">Event package</p>
+	<h2>{eventPackage.name}</h2>
+	<p class="package-description">{eventPackage.description}</p>
+	{displayPrice && <p class="package-price">{displayPrice}</p>}
+	{eventPackage.inclusions.length > 0 && (
+		<ul>
+			{eventPackage.inclusions.map((inclusion) => <li>{inclusion}</li>)}
+		</ul>
+	)}
+	<a class="package-link" href="/packages/#enquiry">Ask about this package <span aria-hidden="true">→</span></a>
+</article>
